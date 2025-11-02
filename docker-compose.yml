@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  fiatconnect-api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - SESSION_SECRET=${SESSION_SECRET}
+      - SIWE_REQUIRED=${SIWE_REQUIRED:-false}
+      - SIWE_DOMAIN=${SIWE_DOMAIN:-localhost:3000}
+      - SIWE_MAX_EXPIRATION_HOURS=${SIWE_MAX_EXPIRATION_HOURS:-4}
+      - PROVIDER_ID=${PROVIDER_ID}
+    env_file:
+      - .env
+    restart: unless-stopped
